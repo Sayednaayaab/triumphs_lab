@@ -219,15 +219,43 @@ body {
 }
 
 .mobile-menu-btn {
-  display: none;
-  flex-direction: column;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-  gap: 4px;
-  z-index: 1001;
-}
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 1rem;
+    gap: 5px;
+    z-index: 1001;
+    position: relative;
+  }
+
+  .mobile-menu-btn span {
+    width: 28px;
+    height: 4px;
+    background: var(--neon-blue);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 2px;
+    box-shadow: var(--glow-blue);
+  }
+
+  .mobile-menu-btn:hover span {
+    box-shadow: var(--glow-gold);
+  }
+
+  .mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-6px, 6px);
+  }
+
+  .mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  .mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-6px, -6px);
+  }
+
 
 .mobile-menu-btn span {
   width: 25px;
@@ -265,6 +293,36 @@ body {
   align-items: center;
 }
 
+.nav.active {
+  display: flex !important;
+  position: fixed;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.98);
+  backdrop-filter: blur(20px);
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  gap: 1.5rem;
+  align-items: flex-start;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  animation: slideDown 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 1000;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
 .nav a {
   text-decoration: none;
   color: #e0e0e0;
@@ -291,13 +349,18 @@ body {
   background: #ffd700;
   color: #333;
   border: none;
-  padding: 0.7rem 1.8rem;
-  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  min-height: 44px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
   font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+
 
 .btn-primary:hover {
   background: linear-gradient(45deg, var(--neon-gold), #ffed4a);
@@ -309,13 +372,18 @@ body {
   background: transparent;
   color: #ffd700;
   border: 2px solid #ffd700;
-  padding: 0.6rem 1.3rem;
-  border-radius: 6px;
+  padding: 0.65rem 1.2rem;
+  min-height: 44px;
+  border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
   font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
+
 
 .btn-secondary:hover {
   background: #ffd700;
@@ -957,6 +1025,10 @@ body {
 
 /* Responsive Design */
 @media (max-width: 991px) {
+  .nav {
+    display: none;
+  }
+
   .mobile-menu-btn {
     display: flex;
   }
@@ -965,7 +1037,12 @@ body {
     padding: 0.5rem 1rem;
     font-size: 0.85rem;
   }
+
+  .header-inner {
+    justify-content: space-between;
+  }
 }
+
 
 @media (max-width: 768px) {
   .container {
@@ -977,8 +1054,15 @@ body {
   }
 
   .hero-content h1 {
-    font-size: 1.8rem;
+    font-size: 2rem;
+    line-height: 1.1;
   }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    padding: 0 0.5rem;
+  }
+
 
   .hero-subtitle {
     font-size: 1rem;
@@ -987,11 +1071,17 @@ body {
   .hero-contact {
     padding: 1.2rem;
     margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .hero-contact p {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.4;
   }
+
 
   .hero-btn {
     padding: 0.8rem 2rem;
@@ -1020,23 +1110,30 @@ body {
   .courses-grid,
   .why-choose-grid {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.5rem;
   }
 
   .course-icon {
-    font-size: 3rem;
+    font-size: 2.8rem;
   }
 
+  .course-card,
+  .why-card {
+    padding: 1.5rem;
+  }
+
+
   .carousel-item {
-    flex: 0 0 calc(50% - 0.5rem);
-    min-width: 140px;
+    flex: 0 0 calc(50% - 0.25rem);
+    min-width: 120px;
   }
 
   .logo-item {
-    padding: 1rem;
-    height: 80px;
-    font-size: 0.9rem;
+    padding: 0.75rem;
+    height: 65px;
+    font-size: 0.85rem;
   }
+
 
   .testimonials-carousel {
     padding: 2rem 1.5rem;
@@ -1058,21 +1155,22 @@ body {
 
 @media (max-width: 480px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 0.75rem;
   }
 
   .header-inner {
-    padding: 0.8rem 0;
+    padding: 0.75rem 0;
   }
 
   .logo {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   .header-btn {
     padding: 0.6rem 1.2rem;
     font-size: 0.8rem;
   }
+
 
   .section-title {
     font-size: 1.8rem;
@@ -1242,5 +1340,43 @@ body {
 @keyframes blink {
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 0 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .hero-content h1 {
+    font-size: 1.3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.7rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .course-icon {
+    font-size: 2.5rem;
+  }
+
+  .logo-item {
+    font-size: 0.75rem;
+    height: 55px;
+    padding: 0.6rem;
+  }
+
+  .carousel-item {
+    min-width: 100px;
+  }
 }
 
